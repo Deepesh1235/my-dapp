@@ -1,0 +1,681 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #07100d;
+  color: #f2f7f4;
+  font-family: Inter, Arial, sans-serif;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 75% 5%,
+      rgba(39, 199, 130, 0.12),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 10% 30%,
+      rgba(27, 117, 91, 0.08),
+      transparent 30%
+    ),
+    #07100d;
+}
+
+.navbar {
+  height: 76px;
+  border-bottom: 1px solid #1b2b25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  background: rgba(7, 16, 13, 0.92);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #43d59a;
+  color: #06100c;
+  font-weight: 900;
+  font-size: 21px;
+}
+
+.brand h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.brand span {
+  color: #71817a;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+}
+
+nav button {
+  border: 0;
+  background: transparent;
+  color: #788981;
+  padding: 10px 17px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+nav button:hover,
+nav .nav-active {
+  color: #ffffff;
+  background: #14231d;
+}
+
+.wallet-button {
+  border: 1px solid #2d463b;
+  background: #102019;
+  color: #f1f6f3;
+  border-radius: 9px;
+  padding: 11px 17px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wallet-button:hover {
+  border-color: #43d59a;
+}
+
+.wallet-dot,
+.loan-status span,
+.footer-status span,
+.network-badge span,
+.toast-dot {
+  width: 7px;
+  height: 7px;
+  background: #43d59a;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 7px;
+  box-shadow: 0 0 10px rgba(67, 213, 154, 0.7);
+}
+
+.container {
+  width: 88%;
+  max-width: 1250px;
+  margin: auto;
+  padding: 65px 0;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 60px;
+  align-items: center;
+  margin-bottom: 55px;
+}
+
+.network-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border: 1px solid #274236;
+  border-radius: 30px;
+  color: #8da49a;
+  background: #0d1b15;
+  font-size: 11px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: 0.98;
+  margin: 0;
+  letter-spacing: -3px;
+}
+
+.hero h1 span {
+  color: #43d59a;
+}
+
+.hero p {
+  max-width: 600px;
+  color: #82938b;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-top: 24px;
+}
+
+.hero-card {
+  border: 1px solid #263a31;
+  border-radius: 18px;
+  padding: 25px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(26, 48, 39, 0.9),
+      rgba(11, 24, 18, 0.95)
+    );
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+}
+
+.hero-card-top,
+.hero-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  color: #73857c;
+  font-size: 11px;
+}
+
+.live {
+  color: #43d59a;
+  font-size: 9px;
+  border: 1px solid #24533e;
+  padding: 4px 8px;
+  border-radius: 20px;
+}
+
+.hero-balance {
+  font-size: 44px;
+  font-weight: 700;
+  margin: 38px 0;
+  letter-spacing: -2px;
+}
+
+.hero-balance small {
+  color: #778b81;
+  font-size: 15px;
+}
+
+.hero-card-bottom strong {
+  color: #43d59a;
+  font-weight: 500;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 70px;
+}
+
+.stat-card {
+  border: 1px solid #1c2d25;
+  background: #0b1712;
+  border-radius: 13px;
+  padding: 20px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.stat-icon {
+  width: 39px;
+  height: 39px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #11241b;
+  color: #43d59a;
+  border-radius: 10px;
+  font-size: 18px;
+}
+
+.stat-card span {
+  color: #71827a;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.stat-card h3 {
+  margin: 6px 0 0;
+  font-size: 18px;
+}
+
+.success-text {
+  color: #43d59a;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 22px;
+}
+
+.section-heading h2,
+.loan-header h2 {
+  margin: 5px 0 0;
+  font-size: 25px;
+}
+
+.eyebrow {
+  color: #43d59a;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  font-weight: 700;
+}
+
+.refresh-button {
+  background: transparent;
+  color: #8ca098;
+  border: 1px solid #263930;
+  border-radius: 8px;
+  padding: 9px 14px;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.action-card {
+  border: 1px solid #22362c;
+  background: #0b1712;
+  border-radius: 16px;
+  padding: 26px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 30px;
+}
+
+.card-title {
+  display: flex;
+  gap: 13px;
+}
+
+.circle-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+}
+
+.lend-icon {
+  background: #123125;
+  color: #43d59a;
+}
+
+.borrow-icon {
+  background: #252119;
+  color: #e8c77d;
+}
+
+.card-title h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+
+.card-title p {
+  margin: 0;
+  color: #6f8078;
+  font-size: 11px;
+}
+
+.card-tag {
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #43d59a;
+  border: 1px solid #24533e;
+  padding: 5px 8px;
+  border-radius: 20px;
+}
+
+.borrow-tag {
+  color: #e4c77d;
+  border-color: #53492e;
+}
+
+.input-label {
+  color: #768980;
+  font-size: 10px;
+  margin-bottom: 8px;
+}
+
+.amount-input {
+  border: 1px solid #2a4035;
+  background: #07100d;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.amount-input:focus-within {
+  border-color: #43d59a;
+}
+
+.amount-input input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: white;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.amount-input input::placeholder {
+  color: #34453e;
+}
+
+.amount-input span {
+  color: #71857b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.quick-buttons {
+  display: flex;
+  gap: 7px;
+  margin: 10px 0 20px;
+}
+
+.quick-buttons button {
+  flex: 1;
+  padding: 7px;
+  border-radius: 7px;
+  border: 1px solid #1d3027;
+  background: #0d1d16;
+  color: #70827a;
+  font-size: 10px;
+}
+
+.quick-buttons button:hover {
+  border-color: #43d59a;
+  color: #43d59a;
+}
+
+.primary-button,
+.secondary-button,
+.repay-button {
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  padding: 13px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.primary-button {
+  background: #43d59a;
+  color: #06100c;
+}
+
+.primary-button:hover {
+  background: #5ae4ac;
+}
+
+.secondary-button {
+  background: #d5bb76;
+  color: #16120a;
+}
+
+.secondary-button:hover {
+  background: #e6cc89;
+}
+
+.card-info {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #1c2d25;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+}
+
+.card-info span {
+  color: #687970;
+}
+
+.card-info strong {
+  color: #aab8b2;
+}
+
+.loan-section {
+  margin-top: 18px;
+  border: 1px solid #22362c;
+  border-radius: 16px;
+  background: #0b1712;
+  padding: 26px;
+}
+
+.loan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 25px;
+}
+
+.loan-status {
+  color: #43d59a;
+  font-size: 11px;
+}
+
+.loan-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 180px;
+  gap: 30px;
+  align-items: center;
+  padding-top: 22px;
+  border-top: 1px solid #1c2d25;
+}
+
+.loan-amount span {
+  color: #71837a;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.loan-amount h2 {
+  font-size: 34px;
+  margin: 8px 0 0;
+}
+
+.loan-amount small {
+  color: #6d7f76;
+  font-size: 12px;
+}
+
+.loan-details {
+  display: flex;
+  gap: 25px;
+}
+
+.loan-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.loan-details span {
+  color: #65776e;
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.loan-details strong {
+  font-size: 11px;
+}
+
+.repay-button {
+  background: transparent;
+  color: #e27e7e;
+  border: 1px solid #513131;
+  justify-content: center;
+}
+
+.repay-button:hover {
+  background: #241616;
+}
+
+.how-section {
+  margin-top: 80px;
+}
+
+.centered {
+  justify-content: center;
+  text-align: center;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr 60px 1fr;
+  align-items: center;
+  margin-top: 35px;
+}
+
+.step {
+  text-align: center;
+}
+
+.step-number {
+  color: #43d59a;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.step h3 {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.step p {
+  color: #687a71;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.step-line {
+  height: 1px;
+  background: #26372f;
+}
+
+footer {
+  border-top: 1px solid #1b2b25;
+  padding: 25px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #61736a;
+  font-size: 10px;
+}
+
+footer strong {
+  color: #aab8b2;
+  margin-right: 10px;
+}
+
+.footer-status {
+  color: #43d59a;
+}
+
+.toast {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  padding: 11px 16px;
+  border: 1px solid #263b31;
+  background: #0d1c16;
+  border-radius: 8px;
+  color: #9aaba3;
+  font-size: 10px;
+}
+
+@media (max-width: 900px) {
+  nav {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .action-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .loan-content {
+    grid-template-columns: 1fr;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .step-line {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: 92%;
+  }
+
+  .navbar {
+    padding: 0 4%;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 45px;
+  }
+
+  .loan-details {
+    flex-wrap: wrap;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
